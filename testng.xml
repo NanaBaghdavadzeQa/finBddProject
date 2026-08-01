@@ -1,0 +1,10 @@
+<suite name ="cucumber TestNg Suite">
+    <test name ="Cucumber Scenario">
+        <classes>
+            <class name ="org.example.runner.TestRunner" />
+
+        </classes>
+
+    </test>
+
+</suite>
