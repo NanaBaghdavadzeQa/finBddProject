@@ -61,8 +61,7 @@ public class LoginSteps {
     public void theUserClicksTheLoginButton() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getLong("wait")));
         WebElement loginButton = wait.until(
-                ExpectedConditions.elementToBeClickable(By.xpath("//button[.//span[contains(text(),'შესვლა')]]"))
-        );
+                ExpectedConditions.elementToBeClickable(By.xpath("//button[.//span[normalize-space(text())='შესვლა']]")));
         loginButton.click();
     }
 
@@ -71,8 +70,8 @@ public class LoginSteps {
     @Then("the user should be redirected to the homepage")
     public void theUserShouldBeRedirectedToTheHomepage() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getLong("wait")));
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//h3[contains(text(),'ავტორიზაცია')]")));
-        boolean isLoginFormClosed = driver.findElements(By.xpath("//h3[contains(text(),'ავტორიზაცია')]")).isEmpty();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//h3[normalize-space(text())='ავტორიზაცია']")));
+        boolean isLoginFormClosed = driver.findElements(By.xpath("//h3[normalize-space(text())='ავტორიზაცია']")).isEmpty();
         Assert.assertTrue(isLoginFormClosed);
     }
 
@@ -106,7 +105,7 @@ public class LoginSteps {
         try {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getLong("cookiePopupWait")));
             WebElement cookieButton = wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[contains(text(),'დადასტურება')]"))
+                    ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[normalize-space(text())='დადასტურება']"))
             );
             cookieButton.click();
         } catch (Exception e) {
